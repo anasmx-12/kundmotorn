@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kundmotorn – fler kunder, automatiskt</title>
+<meta name="description" content="Missade samtal, recensioner och påminnelser – helt automatiskt för lokala företag i Skåne.">
+<style>
+:root{--bg:#0f1720;--card:#16212d;--ink:#eef3f7;--mute:#9db0c2;--acc:#22c55e;--acc2:#38bdf8;--line:#24313f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{padding:22px 0;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.3px}.logo span{color:var(--acc)}
+.btn{display:inline-block;background:var(--acc);color:#04210f;font-weight:700;padding:12px 20px;border-radius:12px;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:40px 0 60px}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.08;letter-spacing:-1px}
+h1 em{font-style:normal;color:var(--acc)}
+.lead{color:var(--mute);font-size:18px;margin:18px 0 26px;max-width:520px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.phone{width:300px;height:600px;margin:0 auto;background:#000;border-radius:44px;padding:14px;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 2px #2a3644}
+.screen{background:#f2f4f7;border-radius:32px;height:100%;overflow:hidden;display:flex;flex-direction:column;color:#111}
+.top{background:#fff;padding:14px 16px 10px;border-bottom:1px solid #e5e7eb;text-align:center}
+.top b{display:block;font-size:15px}.top small{color:#6b7280;font-size:12px}
+.msgs{flex:1;padding:14px 12px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.ev{align-self:center;font-size:11px;color:#6b7280;background:#e5e7eb;padding:4px 10px;border-radius:20px;opacity:0;transform:translateY(6px);transition:.4s}
+.b{max-width:82%;padding:9px 12px;border-radius:18px;font-size:14px;opacity:0;transform:translateY(8px);transition:.4s}
+.b.in{background:#e5e7eb;align-self:flex-start;border-bottom-left-radius:6px}
+.b.out{background:#22c55e;color:#fff;align-self:flex-end;border-bottom-right-radius:6px}
+.show{opacity:1!important;transform:none!important}
+.tabs{display:flex;gap:8px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.tab{background:var(--card);border:1px solid var(--line);color:var(--ink);padding:8px 12px;border-radius:10px;cursor:pointer;font-size:14px}
+.tab.on{border-color:var(--acc);color:var(--acc)}
+section{padding:60px 0;border-top:1px solid var(--line)}
+h2{font-size:30px;letter-spacing:-.5px;margin-bottom:8px}
+.sub{color:var(--mute);margin-bottom:30px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.card .n{width:36px;height:36px;border-radius:10px;background:rgba(34,197,94,.15);color:var(--acc);display:grid;place-items:center;font-weight:800;margin-bottom:14px}
+.card h3{font-size:18px;margin-bottom:6px}.card p{color:var(--mute);font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+.step{padding:20px;border-left:3px solid var(--acc2);background:var(--card);border-radius:0 14px 14px 0}
+.step b{display:block;margin-bottom:4px}.step span{color:var(--mute);font-size:15px}
+.price{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.pbox{background:linear-gradient(160deg,#173225,#16212d);border:1px solid #2e5a40;border-radius:22px;padding:30px}
+.amt{font-size:46px;font-weight:800;letter-spacing:-1px}.amt small{font-size:18px;color:var(--mute);font-weight:500}
+ul.ck{list-style:none;margin:18px 0 24px}ul.ck li{padding:6px 0 6px 28px;position:relative;color:#d6e2ec}
+ul.ck li:before{content:"✓";position:absolute;left:0;color:var(--acc);font-weight:800}
+footer{padding:40px 0;color:var(--mute);font-size:14px;border-top:1px solid var(--line);text-align:center}
+@media(max-width:820px){.hero,.price{grid-template-columns:1fr}.grid,.steps{grid-template-columns:1fr}.phone{transform:scale(.92)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo">Kund<span>motorn</span></div>
+  <a class="btn ghost" href="tel:+46702824107">070-282 41 07</a>
+</header>
+
+<div class="hero">
+  <div>
+    <h1>Inga fler <em>tappade kunder</em>. Helt automatiskt.</h1>
+    <p class="lead">För verkstäder, elektriker, städfirmor och andra lokala företag. Kundmotorn svarar på missade samtal, samlar Google-recensioner och påminner kunder om att boka igen, medan ni gör jobbet.</p>
+    <div class="cta">
+      <a class="btn" href="tel:+46702824107">Boka 10 min genomgång</a>
+      <a class="btn ghost" href="#hur">Så fungerar det</a>
+    </div>
+  </div>
+  <div>
+    <div class="phone"><div class="screen">
+      <div class="top"><b id="who">Kund</b><small id="whosub">Sms</small></div>
+      <div class="msgs" id="msgs"></div>
+    </div></div>
+    <div class="tabs">
+      <button class="tab on" data-s="0">Missat samtal</button>
+      <button class="tab" data-s="1">Recension</button>
+      <button class="tab" data-s="2">Påminnelse</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<section id="hur"><div class="wrap">
+  <h2>Tre saker som ger mer pengar</h2>
+  <p class="sub">Ni behöver inte byta system eller lära er något nytt.</p>
+  <div class="grid">
+    <div class="card"><div class="n">1</div><h3>Missat samtal blir sms</h3><p>Står ni under en bil eller uppe på en stege? Kunden får ett sms inom en minut, så att den väntar på er och inte ringer nästa firma.</p></div>
+    <div class="card"><div class="n">2</div><h3>Fler Google-recensioner</h3><p>Efter varje jobb får kunden ett vänligt sms med direktlänk till er Google-sida. Fler recensioner gör att fler nya kunder väljer er.</p></div>
+    <div class="card"><div class="n">3</div><h3>Kunderna kommer tillbaka</h3><p>Påminnelser om service och däckbyte, och uppföljning på offerter som inte fått svar. Fler återbesök och fler offerter som blir jobb.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Igång på 2 dagar</h2>
+  <p class="sub">Jag sköter allt. Ni fortsätter som vanligt.</p>
+  <div class="steps">
+    <div class="step"><b>1. Kort samtal</b><span>10 minuter där vi går igenom era tjänster och vad sms:en ska säga.</span></div>
+    <div class="step"><b>2. Jag sätter upp allt</b><span>Kopplat till ert nummer och er Google-sida. Ni godkänner texterna.</span></div>
+    <div class="step"><b>3. Det rullar</b><span>Varje månad får ni en enkel rapport över vad som hänt.</span></div>
+  </div>
+</div></section>
+
+<section><div class="wrap price">
+  <div>
+    <h2>Enkelt pris</h2>
+    <p class="sub">Testa en månad gratis. Om det inte ger något betalar ni ingenting.</p>
+  </div>
+  <div class="pbox">
+    <div class="amt">990 kr <small>/ månad</small></div>
+    <ul class="ck">
+      <li>Första månaden gratis</li>
+      <li>Ingen bindningstid</li>
+      <li>Uppsättning ingår</li>
+      <li>Ni godkänner alla texter</li>
+    </ul>
+    <a class="btn" href="tel:+46702824107">Ring Hamza: 070-282 41 07</a>
+  </div>
+</div></section>
+
+<footer>Kundmotorn · Hamza Cammah · 070-282 41 07 · Skåne</footer>
+
+<script>
+const S=[
+ {who:"Bilverkstaden",sub:"Automatiskt sms",items:[["ev","📞 Missat samtal · 07:42"],["out","Hej! Vi såg att du ringde men står mitt i ett jobb. Vi ringer upp dig inom 30 min. Vill du boka direkt? Svara med en tid som passar."],["in","Bra! Behöver byta till vinterdäck, helst i morgon."],["out","Tack! Vi har 10:00 eller 14:30 i morgon. Vilken passar?"],["in","14:30 👍"],["ev","✅ Ny bokning sparad"]]},
+ {who:"Elfirman",sub:"Efter avslutat jobb",items:[["ev","🔧 Jobb klart · laddbox"],["out","Hej Anna! Tack för att du valde oss idag. Blev du nöjd? Svara 1–5 ⭐"],["in","5"],["out","Vad roligt! Skulle du vilja dela det på Google? Det tar 20 sek: g.page/r/er-firma"],["ev","⭐⭐⭐⭐⭐ Ny Google-recension"]]},
+ {who:"Däckverkstaden",sub:"Säsongspåminnelse",items:[["ev","📅 Automatisk påminnelse · oktober"],["out","Hej Peter! Snart dags för vinterdäck på din Volvo. Vi har lediga tider den här veckan. Svara JA så bokar vi in dig."],["in","JA, gärna torsdag"],["out","Klart! Torsdag 09:00. Välkommen!"],["ev","✅ Återbesök bokat"]]}
+];
+let cur=0,timers=[];
+function play(i){
+ timers.forEach(clearTimeout);timers=[];cur=i;
+ const m=document.getElementById("msgs");m.innerHTML="";
+ document.getElementById("who").textContent=S[i].who;
+ document.getElementById("whosub").textContent=S[i].sub;
+ document.querySelectorAll(".tab").forEach((t,k)=>t.classList.toggle("on",k===i));
+ S[i].items.forEach((it,k)=>{
+  const d=document.createElement("div");
+  d.className=it[0]==="ev"?"ev":"b "+it[0];d.textContent=it[1];m.appendChild(d);
+  timers.push(setTimeout(()=>d.classList.add("show"),400+k*1100));
+ });
+ timers.push(setTimeout(()=>play((i+1)%S.length),400+S[i].items.length*1100+2500));
+}
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>play(+t.dataset.s));
+play(0);
+</script>
+</body>
+</html>
